@@ -4,6 +4,38 @@ A free multilingual reference for familiar words in everyday web and mobile apps
 
 1,754 entries · 37 languages · 52,221 populated cells · 32,325 strong (61.9%) · 19,896 need review (38.1%).
 
+## Why
+
+AI-written and machine-translated apps often pick stiff, outdated or literal words. This list gives the words people already see every day in their phone and browser, taken from human translations in well-known open-source products. Only the current versions of those products are used.
+
+| English | Vietnamese | Spanish | German | Japanese | French | Portuguese (BR) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Settings | Cài đặt | Configuración | Einstellungen | 設定 | Paramètres | Configurações |
+| File | Tệp | Archivo | Datei | ファイル | Fichier | Arquivo |
+| Sign in | Đăng nhập | Iniciar sesión | Anmelden | ログイン | Se connecter | Fazer login |
+| Delete | Xóa | Eliminar | Löschen | 削除 | Supprimer | Excluir |
+| Try again | Thử lại | Reintentar | Erneut versuchen | 再試行 | Réessayer | Tentar novamente |
+| No results | Không có kết quả | Sin resultados | Keine Ergebnisse | 結果がありません | Aucun résultat | Nenhum resultado |
+
+Nothing here is machine-translated. When no source attests a word in a language, the cell is empty.
+
+## Quick start
+
+Use a language file straight from a CDN:
+
+```js
+const vi = await fetch("https://cdn.jsdelivr.net/gh/tuberhq/ui-terms@main/data/vi.json").then((r) => r.json());
+vi.settings; // "Cài đặt"
+```
+
+Tell your coding assistant to use it: copy [AGENTS.md](AGENTS.md) into your project's `AGENTS.md`, `CLAUDE.md` or `.cursorrules`.
+
+Search every language in the browser with [index.html](index.html), also published through GitHub Pages.
+
+## Found a wrong or dated word?
+
+[Open an issue](../../issues/new?template=wrong-term.yml). Include the term ID, the language, the better word, and where people see it, such as an app or OS screen. Pull requests that change `data/` by hand are not accepted, because the files are generated. Reports go into the next build as curated preferences.
+
 ## Use it
 
 Copy a language file from `data/` into your project. Each file maps term IDs to strong wording for that locale. Wording that needs review is in `data/review/<locale>.json` and appears in grey with a “needs review” tag on the search page. The full JSON includes `confidence` for each cell. The CSV keeps all wording with a companion `<locale>_confidence` column for each language. For a quick lookup, use the GitHub Pages search, open `terms.csv`, or run `python3 scripts/lookup.py vi settings`. Use `terms.json` to inspect source votes and alternatives before choosing a term for your context.

@@ -1,0 +1,22 @@
+name: Wrong or dated word
+description: Report a word that sounds wrong, literal or old-fashioned in a language
+labels: [wording]
+body:
+  - type: input
+    id: term
+    attributes: { label: Term ID or English text, placeholder: "settings" }
+    validations: { required: true }
+  - type: input
+    id: lang
+    attributes: { label: Language code, placeholder: "vi" }
+    validations: { required: true }
+  - type: input
+    id: current
+    attributes: { label: Current word in the dataset }
+  - type: input
+    id: better
+    attributes: { label: Better word }
+    validations: { required: true }
+  - type: textarea
+    id: where
+    attributes: { label: Where do people see the better word? (app, OS screen, link) }
