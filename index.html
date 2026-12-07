@@ -95,8 +95,13 @@
       if (!englishMatch && !matchedLocale) continue;
       const locale = language.value || matchedLocale || 'en';
       const cell = row.translations[locale];
-      if (cell) matches.push([row, locale, cell]);
+      if (cell) {
+        const words = [normalize(row.en), normalize(cell.text)];
+        const rank = !needle ? 2 : words.includes(needle) ? 0 : words.some(w => w.startsWith(needle)) ? 1 : 2;
+        matches.push([row, locale, cell, rank]);
+      }
     }
+    matches.sort((x, y) => x[3] - y[3] || x[0].en.length - y[0].en.length);
     const fragment = document.createDocumentFragment();
     for (const [row, locale, cell] of matches.slice(0, limit)) {
       const item = document.createElement('li');
@@ -142,6 +147,10 @@
   }).then(dataset => {
     terms = dataset.terms;
     for (const locale of dataset.languages) language.add(new Option(label(locale), locale));
+    const preferred = (navigator.languages || [navigator.language || '']).map(code => code.toLowerCase());
+    const pick = preferred.map(code => dataset.languages.find(locale => locale.toLowerCase() === code)
+      || dataset.languages.find(locale => locale.toLowerCase() === code.split('-')[0])).find(Boolean);
+    if (pick && pick !== 'en') language.value = pick;
     for (const name of [...new Set(terms.map(row => row.domain))].sort()) {
       domain.add(new Option(name[0].toUpperCase() + name.slice(1), name));
     }
